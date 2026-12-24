@@ -30,7 +30,7 @@ buildDotnetModule rec {
     owner = "rankynbass";
     repo = "XIVLauncher.Core";
     rev = "rb-v${rev}";
-    hash = "sha256-7KcWSQbDcUrDwje64T6tjVVfh1M2gV+A1AOVFAM0mQs=";
+    hash = "sha256-G7rvh4ZHzJjN4KA2MYbWSNqeFfR4fMpA65kC1VchE6k=";
     fetchSubmodules = true;
   };
 
