@@ -3,7 +3,8 @@
   buildDotnetModule,
   fetchFromGitHub,
   dotnetCorePackages,
-  SDL2,
+  sdl3,
+  libdecor,
   libsecret,
   glib,
   gnutls,
@@ -19,17 +20,17 @@
 }:
 
 let
-  tag = "1.1.2.1";
+  rev = "1.4.0.13";
 in
 buildDotnetModule rec {
   pname = "xivlauncher-rb";
-  version = tag;
+  version = rev;
 
   src = fetchFromGitHub {
     owner = "rankynbass";
     repo = "XIVLauncher.Core";
-    rev = "rb-v${tag}";
-    hash = "sha256-ufJVHMdvUybw24ubRgLsp1nK4NtXY7mBbjy2AxuB6tk=";
+    rev = "rb-v${rev}";
+    hash = "sha256-7KcWSQbDcUrDwje64T6tjVVfh1M2gV+A1AOVFAM0mQs=";
     fetchSubmodules = true;
   };
 
@@ -48,19 +49,26 @@ buildDotnetModule rec {
   ];
 
   projectFile = "src/XIVLauncher.Core/XIVLauncher.Core.csproj";
-  nugetDeps = ./deps.json; # File generated with `nix-build -A xivlauncher-rb.passthru.fetch-deps`
+  nugetDeps = ./deps.json; # File generated with `nix-build -A passthru.fetch-deps`
 
   # please do not unpin these even if they match the defaults, xivlauncher is sensitive to .NET versions
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+  dotnet-sdk =
+    with dotnetCorePackages;
+    sdk_10_0
+    // {
+      inherit (sdk_9_0)
+        packages
+        targetPackages
+        ;
+    };
 
   dotnetFlags = [
-    "-p:BuildHash=${tag}"
+    "-p:BuildHash=${rev}"
     "-p:PublishSingleFile=false"
   ];
 
   postPatch = ''
-    substituteInPlace lib/FFXIVQuickLauncher/src/XIVLauncher.Common/Game/Patch/Acquisition/Aria/AriaHttpPatchAcquisition.cs \
+    substituteInPlace lib/FFXIVQuickLauncher/src/XIVLauncher.Common/Game/Patch/Acquisition/Aria/AriaPatchAcquisition.cs \
       --replace-fail 'ariaPath = "aria2c"' 'ariaPath = "${aria2}/bin/aria2c"'
   '';
 
@@ -74,13 +82,7 @@ buildDotnetModule rec {
       let
         steam-run =
           (steam.override {
-            extraPkgs =
-              pkgs:
-              [
-                pkgs.libunwind
-                pkgs.zstd
-              ]
-              ++ lib.optional useGameMode pkgs.gamemode;
+            extraPkgs = pkgs: [ pkgs.libunwind ] ++ lib.optional useGameMode pkgs.gamemode;
             extraProfile = ''
               unset TZ
             '';
@@ -88,7 +90,7 @@ buildDotnetModule rec {
       in
       ''
         substituteInPlace $out/bin/XIVLauncher.Core \
-          --replace 'exec' 'exec ${steam-run}/bin/steam-run'
+          --replace-fail 'exec' 'exec ${steam-run}/bin/steam-run'
       ''
     )
     + ''
@@ -101,7 +103,8 @@ buildDotnetModule rec {
   executables = [ "XIVLauncher.Core" ];
 
   runtimeDeps = [
-    SDL2
+    sdl3
+    libdecor
     libsecret
     glib
     gnutls
@@ -119,11 +122,11 @@ buildDotnetModule rec {
     })
   ];
 
-  meta = with lib; {
+  meta = {
     description = "Custom launcher for FFXIV";
     homepage = "https://github.com/rankynbass/XIVLauncher.Core";
-    license = licenses.gpl3;
-    #maintainers = with maintainers; [ sersorrel witchof0x20 ];
+    license = lib.licenses.gpl3;
+    maintainers = with lib.maintainers; [ drakon64 ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "XIVLauncher.Core";
   };

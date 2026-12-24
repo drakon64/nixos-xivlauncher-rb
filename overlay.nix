@@ -1,1 +1,1 @@
-finalPkgs: prevPkgs: import ./default.nix { pkgs = prevPkgs; }
+final: prev: import ./default.nix { pkgs = prev; }
