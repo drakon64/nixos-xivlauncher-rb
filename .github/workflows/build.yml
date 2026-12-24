@@ -25,6 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - run: |
+          mkdir -p ~/.config/nixpkgs
+          echo "{ allowUnfree = true; }" > ~/.config/nixpkgs/config.nix
+
       - uses: DeterminateSystems/nix-installer-action@v16
         with:
           source-url: https://install.lix.systems/lix/lix-installer-x86_64-linux
