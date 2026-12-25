@@ -33,4 +33,4 @@ jobs:
       - name: Magic Nix Cache
         uses: DeterminateSystems/magic-nix-cache-action@v15
 
-      - run: nix-build
+      - run: nix-build -A xivlauncher
