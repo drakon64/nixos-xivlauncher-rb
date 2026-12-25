@@ -16,10 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: DeterminateSystems/nix-installer-action@v16
-        with:
-          source-url: https://install.lix.systems/lix/lix-installer-x86_64-linux
-          diagnostic-endpoint: ""
+      - name: Quick Install Lix
+        uses: canidae-solutions/lix-quick-install-action@v5
 
       - name: Configure git
         run: |
