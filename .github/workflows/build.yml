@@ -6,14 +6,12 @@ on:
       - main
     paths:
       - "**.nix"
-      - flake.lock
       - .github/workflows/*.yml
   pull_request:
     branches:
       - main
     paths:
       - "**.nix"
-      - flake.lock
       - .github/workflows/*.yml
   workflow_dispatch:
 
