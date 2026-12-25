@@ -28,7 +28,7 @@ jobs:
           mkdir -p ~/.config/nixpkgs
           echo "{ allowUnfree = true; }" > ~/.config/nixpkgs/config.nix
 
-      - run: nix run github:Mic92/nix-update -- xivlauncher-rb --commit --version-regex 'rb-v(.*)'
+      - run: nix-shell -p nix-update --run "nix-update --commit --version-regex 'rb-v(.*)'"
 
       - id: create-pr
         uses: peter-evans/create-pull-request@v7

@@ -1,4 +1,7 @@
 {
   pkgs ? import <nixpkgs> { },
 }:
-pkgs.callPackage ./xivlauncher-rb { }
+
+{
+  xivlauncher-rb = pkgs.callPackage ./xivlauncher-rb { };
+}
