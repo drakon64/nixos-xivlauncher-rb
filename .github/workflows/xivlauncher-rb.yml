@@ -31,7 +31,7 @@ jobs:
       - run: nix-shell -p nix-update --run "nix-update --commit --version-regex 'rb-v(.*)'"
 
       - id: create-pr
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: update_xivlauncher-rb
           delete-branch: true
