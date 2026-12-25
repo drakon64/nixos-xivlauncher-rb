@@ -30,4 +30,7 @@ jobs:
       - name: Quick Install Lix
         uses: canidae-solutions/lix-quick-install-action@v5
 
+      - name: Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@v15
+
       - run: nix-build
